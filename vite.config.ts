@@ -15,7 +15,9 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  // scripts/site-check.mjs is a byte-for-byte copy of the shared check (agent-setup compares
+  // the two), so the formatter must leave it as it is.
+  fmt: { ignorePatterns: ["scripts/site-check.mjs"] },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },

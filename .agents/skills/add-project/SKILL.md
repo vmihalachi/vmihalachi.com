@@ -79,7 +79,8 @@ the source, as the others do. `--accent-text` and `--muted` must meet WCAG AA co
 
 ## 6. Check it
 
-1. `npm run check` (format, lint, types, CSP hash, i18n) and `npm run build`.
+1. `npm run check` (format, lint, types, CSP hash, i18n, then a build and the site check on
+   it). If the site check flags the new art, see `AGENTS.md` before touching `site-check.json`.
 2. Preview `/`, `/it/`, and `/ro/`. Check the art playing and resetting, the page tint,
    mobile width, and reduced motion. Don't add a scroll reveal to the card.
 3. Update the "Architecture" notes in `AGENTS.md` if the card adds something new,

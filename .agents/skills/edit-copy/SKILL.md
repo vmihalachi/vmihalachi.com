@@ -54,6 +54,7 @@ string is used.
 
 ## 5. Check it
 
-Run `npm run check`. It validates the i18n keys and that every language renders the same
+Run `npm run check`. It builds the site and runs the site check on it (see `AGENTS.md`),
+and it validates the i18n keys and that every language renders the same
 element IDs. Then preview `/`, `/it/`, and `/ro/` for line breaks and overflow,
 especially on mobile.

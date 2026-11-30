@@ -17,7 +17,8 @@ Requires Node.js 24 (`.nvmrc`).
 ```sh
 npm install
 npm run dev      # vp dev
-npm run check    # vp check (Oxfmt + type-aware Oxlint + type check) + CSP hash + i18n checks
+npm run check    # vp check (Oxfmt + type-aware Oxlint + type check) + CSP hash + i18n checks,
+                 # then a build and the site check on it
 npm run csp:fix  # rewrite the CSP hash after editing the inline <head> script
 npm run build    # vp build → dist/
 npm run preview  # vp preview
@@ -31,6 +32,13 @@ npm run preview  # vp preview
   staged files.
 - Lint rule `vite-plus/prefer-vite-plus-imports` is an error: import from `vite-plus`,
   not `vite` or `vitest`.
+- The site check (`scripts/site-check.mjs`; `npm run site-check` after a build) reads `dist/`
+  and fails on a range-syntax media query, text under the type floor, or a template look
+  (eyebrow, decorative capitals or tracking, an italic word in a heading, a one-sided bar,
+  a blinking dot). An exception goes in `site-check.json` with a `why` that names the
+  drawing or the line here that records the choice; never add one to make the check pass.
+  The script is a byte-for-byte copy of the one shared by Vlad's sites: don't edit it (the
+  formatter skips it).
 
 ## Architecture
 
@@ -105,7 +113,7 @@ npm run preview  # vp preview
   package), `robots.txt`, the web manifest, and `_headers` (Cloudflare's response headers: CSP, HSTS, caching).
 - Deployment runs through GitHub Actions (`.github/workflows/deploy.yml`) to Cloudflare Workers
   static assets:
-  - CI runs `npm ci && npm run check && npm run build`, then `wrangler deploy` with `wrangler.json`
+  - CI runs `npm ci && npm run check && npm run build && npm run site-check`, then `wrangler deploy` with `wrangler.json`
     (the `vmihalachi-com` Worker: `/it` redirects to `/it/`, a missing path gets the nearest
     `404.html`, no logs).
   - Pushes to `main` deploy to production; PRs from this repository upload a preview version
@@ -171,8 +179,8 @@ for its outline, then a range (the hook, `.claude/hooks/guard.py`, refuses a who
 ## Vite+
 
 `vp <name>` runs a built-in command (`vp dev`, `vp build`, `vp check`); `vp run <name>`
-runs a `package.json` script, so check `package.json` first. `vp check` alone skips the CSP
-and i18n checks, so use `npm run check`. Run `vp install` after pulling. Docs:
+runs a `package.json` script, so check `package.json` first. `vp check` alone skips the CSP,
+i18n and site checks, so use `npm run check`. Run `vp install` after pulling. Docs:
 `node_modules/vite-plus/docs` or https://viteplus.dev/guide/.
 
 ## Sessions
