@@ -31,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # The owner's site rules, on the dist/ that is about to be deployed (exceptions: site-check.json).
+      - run: npm run site-check
       - name: Deploy
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:

@@ -1,0 +1,25 @@
+{
+  "drawings": [
+    {
+      "selector": "^\\.say-mbh-name$",
+      "why": "The exercise name on the small chair squat card that the mybackhurts glyph opens under the menu bar (`.say-mybackhurts` in index.html, aria-hidden): a mock-up of the app's card, so the 14px floor for text inside the art applies (AGENTS.md, type floor). Measured in Chromium on the built site with the panel open: 14px, no transform on any ancestor, at 320, 390 and 1440 wide, in English, Italian and Romanian."
+    }
+  ],
+  "allow": [
+    {
+      "rule": "uppercase",
+      "selector": "^\\.mbh-name$",
+      "why": "The exercise name on the chair squat card in the mybackhurts project drawing (`figure.mbh-art` in index.html). AGENTS.md says the project drawings reuse each project's own art, and mybackhurts sets its display type in capitals with a pink offset copy (mybackhurts DESIGN.md, Typography: Display is 'Uppercase only'), which this rule redraws."
+    },
+    {
+      "rule": "uppercase",
+      "selector": "^\\.say-mbh-name$",
+      "why": "The same exercise name on the small copy of the mybackhurts card that opens under the menu bar (`.say-mybackhurts` in index.html): the app's own capitals with the pink offset copy, as on the project drawing (AGENTS.md: the drawings reuse each project's own art; mybackhurts DESIGN.md, Typography: Display is 'Uppercase only')."
+    },
+    {
+      "rule": "blink",
+      "selector": "^\\.js \\.sunny-art\\.is-visible:not\\(\\.is-asleep\\) \\.sunny-eyes-(open|closed)$",
+      "why": "Sunny's eyes in the sunnysays project drawing (`figure.sunny-art` in index.html, the character from the sunnysays character sheet, see AGENTS.md): the open and closed eyes swap for a moment every 4.6s so the character blinks while awake. A character's eyes, not a status dot."
+    }
+  ]
+}

@@ -17,7 +17,7 @@ Requires Node.js 24 (see `.nvmrc`). The project uses [Vite+](https://viteplus.de
 ```sh
 npm install
 npm run dev      # start the dev server
-npm run check    # format, lint and type check
+npm run check    # format, lint, type check, then a build and the site check on it
 npm run build    # build to dist/
 npm run preview  # preview the production build
 ```

@@ -7,7 +7,8 @@
     "dev": "vp dev",
     "build": "vp build",
     "preview": "vp preview",
-    "check": "vp check && node scripts/check-csp.mjs && node scripts/i18n.mjs",
+    "check": "vp check && node scripts/check-csp.mjs && node scripts/i18n.mjs && vp build && node scripts/site-check.mjs",
+    "site-check": "node scripts/site-check.mjs",
     "csp:fix": "node scripts/check-csp.mjs --fix",
     "prepare": "vp config"
   },
