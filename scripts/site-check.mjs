@@ -409,7 +409,7 @@ export function inspect(sheets, pages, config = {}) {
     }
   }
   for (const { file, html } of pages) {
-    const body = html.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+    const body = withoutCode(withoutComments(html));
     for (const [tag, , classes] of body.matchAll(/<[a-z][\w-]*\b[^>]*?\sclass\s*=\s*(["'])([^"']*)\1[^>]*>/gi)) {
       if (/(^|[\s_-])(eyebrow|kicker|overline)([\s_-]|$)/i.test(classes)) add("eyebrow", file, tag.slice(0, 120), `class="${classes}"`);
     }
@@ -474,14 +474,30 @@ function files(dir, extension) {
   });
 }
 
+/**
+ * `html` without what `pattern` matches. One pass can leave a new match where the two sides of a removed piece meet
+ * (`<!-<!-- a -->- b -->`), so it runs until nothing changes.
+ */
+function without(html, pattern) {
+  let before;
+  do {
+    before = html;
+    html = html.replace(pattern, "");
+  } while (html !== before);
+  return html;
+}
+
+const withoutComments = (html) => without(html, /<!--[\s\S]*?-->/g);
+const withoutCode = (html) => without(html, /<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi);
+
 /** The stylesheets (files, <style> blocks, style attributes) and pages of a built site. */
 export function readSite(dist) {
   const sheets = files(dist, ".css").map((path) => ({ file: relative(dist, path), css: readFileSync(path, "utf8") }));
   const pages = files(dist, ".html").map((path) => ({ file: relative(dist, path), html: readFileSync(path, "utf8") }));
   for (const { file, html } of pages) {
-    const visible = html.replace(/<!--[\s\S]*?-->/g, "");
+    const visible = withoutComments(html);
     const blocks = [...visible.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].map((m) => m[1]);
-    const inline = [...visible.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
+    const inline = [...withoutCode(visible)
       .matchAll(/<([a-z][\w-]*)\b[^>]*?\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
       .map((m) => `${m[1]}[style] { ${m[2] ?? m[3]} }`);
     const css = [...blocks, ...inline].join("\n");
