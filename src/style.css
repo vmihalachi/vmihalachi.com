@@ -1586,12 +1586,17 @@ footer a {
   *::before {
     animation: none !important;
   }
-  /* Nothing plays, so nothing waits to be played: "click." and the spiral show as they are */
+  /* Nothing plays, so nothing waits to be played: "click.", the spiral, Pagliacci's panel
+     and the open-source marks and crates show as they are */
   .js .band:not(.is-visible) h2 span {
     opacity: 1;
   }
   .js .interest-card:not(.is-visible) .spiral {
     stroke-dashoffset: 0;
+  }
+  .js .pg-art:not(.is-visible) .pg-panel,
+  .js .oss-art:not(.is-visible) :is(.oss-app, .oss-crate) {
+    opacity: 1;
   }
 }
 @media (max-width: 720px) {
