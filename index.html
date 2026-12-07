@@ -101,6 +101,10 @@
     />
     <script>
       document.documentElement.classList.add("js");
+      // main.js lifts the hero's hold; this lifts it when main.js never runs
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => document.documentElement.classList.add("fonts-ready"), 1000);
+      });
     </script>
     <title>{{ meta.title }}</title>
   </head>
