@@ -1572,8 +1572,10 @@ footer a {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-footer a:hover {
-  color: var(--coral);
+@media (hover: hover) {
+  footer a:hover {
+    color: var(--ink);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
