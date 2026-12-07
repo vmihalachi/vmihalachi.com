@@ -27,6 +27,37 @@ const flatten = (strings, prefix = "") =>
     typeof value === "object" ? flatten(value, `${prefix}${key}.`) : [[`${prefix}${key}`, value]],
   );
 
+// A link or button whose aria-label replaces its visible text must still say that text
+// (WCAG 2.5.3 Label in Name), so a voice-control user can click "IT" or "VM" by saying it.
+// Compared as words, case and punctuation ignored, the way axe's
+// label-content-name-mismatch does: "VM." is in "VM, Vlad Mihalachi, home", "IT" is not
+// in "Italiano".
+const words = (text) =>
+  text
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+
+function labelInNameProblems(html) {
+  const problems = [];
+  const controls = /<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g;
+  for (const [, tag, attributes, content] of html.matchAll(controls)) {
+    const label = attributes.match(/\saria-label="([^"]*)"/)?.[1];
+    if (label === undefined) continue;
+    const visible = words(content.replace(/<[^>]*>/g, " "));
+    if (visible.length === 0) continue;
+    const named = words(label);
+    const found = named.some((_, start) =>
+      visible.every((word, offset) => named[start + offset] === word),
+    );
+    if (!found) {
+      const text = content.replace(/<[^>]*>/g, "").trim();
+      problems.push(`<${tag}> shows "${text}" but is labelled "${label}" (WCAG 2.5.3)`);
+    }
+  }
+  return problems;
+}
+
 function pageValues(language, languages) {
   const url = (other) => `${siteUrl}${other.path}`;
   const others = languages.filter((other) => other !== language);
@@ -48,7 +79,8 @@ function pageValues(language, languages) {
       .map(
         (other) =>
           `<a href="${other.path}" hreflang="${other.code}" lang="${other.code}" ` +
-          `aria-label="${other.name}"${other === language ? ' aria-current="page"' : ""}>` +
+          `aria-label="${other.code.toUpperCase()}, ${other.name}"` +
+          `${other === language ? ' aria-current="page"' : ""}>` +
           `${other.code.toUpperCase()}</a>`,
       )
       .join("\n          "),
@@ -102,6 +134,9 @@ export function renderPages(sources = {}) {
         }
         return placeholder;
       });
+      for (const problem of labelInNameProblems(html)) {
+        problems.add(`${pageFile(language, template)}: ${problem}`);
+      }
       rendered.set(language.code, html);
     }
     const mainIds = ids(rendered.get(main.code));

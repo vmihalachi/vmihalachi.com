@@ -60,8 +60,11 @@ npm run preview  # vp preview
     the language's home path, `og:locale`, the `hreflang` alternates, and the language
     switcher links (`.lang-switch`).
   - The build fails, and `npm run check` runs the same validation, if a language is missing
-    a key or has an extra one, a placeholder has no string, a string is unused, or a
-    language renders different element IDs than English (each template checked on its own).
+    a key or has an extra one, a placeholder has no string, a string is unused, a
+    language renders different element IDs than English (each template checked on its own),
+    or a link or button has an `aria-label` that doesn't contain its visible text, word for
+    word (WCAG 2.5.3 Label in Name: the wordmark's label starts with "VM", each language
+    link's with its code).
 
 - `src/main.js` does three things:
   - Writes computed values into `#year`, `#microsoft-experience`, and
