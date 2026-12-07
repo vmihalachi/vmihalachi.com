@@ -44,16 +44,18 @@ function labelInNameProblems(html) {
   for (const [, tag, attributes, content] of html.matchAll(controls)) {
     const label = attributes.match(/\saria-label="([^"]*)"/)?.[1];
     if (label === undefined) continue;
-    const visible = words(content.replace(/<[^>]*>/g, " "));
+    // Tags become spaces, so "VM<span>.</span>" shows as "VM .".
+    const shown = content
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const visible = words(shown);
     if (visible.length === 0) continue;
     const named = words(label);
     const found = named.some((_, start) =>
       visible.every((word, offset) => named[start + offset] === word),
     );
-    if (!found) {
-      const text = content.replace(/<[^>]*>/g, "").trim();
-      problems.push(`<${tag}> shows "${text}" but is labelled "${label}" (WCAG 2.5.3)`);
-    }
+    if (!found) problems.push(`<${tag}> shows "${shown}" but is labelled "${label}" (WCAG 2.5.3)`);
   }
   return problems;
 }
