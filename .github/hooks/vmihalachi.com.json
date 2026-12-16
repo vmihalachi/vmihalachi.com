@@ -4,8 +4,8 @@
     "preToolUse": [
       {
         "type": "command",
-        "bash": "python3 .claude/hooks/guard.py",
-        "powershell": "python .claude/hooks/guard.py",
+        "bash": "python3 .agents/hooks/guard.py",
+        "powershell": "python .agents/hooks/guard.py",
         "cwd": ".",
         "timeoutSec": 10
       }
@@ -13,8 +13,8 @@
     "postToolUse": [
       {
         "type": "command",
-        "bash": "python3 -I .claude/hooks/validate.py record",
-        "powershell": "python -I .claude/hooks/validate.py record",
+        "bash": "python3 -I .agents/hooks/validate.py record",
+        "powershell": "python -I .agents/hooks/validate.py record",
         "cwd": ".",
         "timeoutSec": 5
       }
@@ -22,8 +22,8 @@
     "agentStop": [
       {
         "type": "command",
-        "bash": "python3 -I .claude/hooks/validate.py check",
-        "powershell": "python -I .claude/hooks/validate.py check",
+        "bash": "python3 -I .agents/hooks/validate.py check",
+        "powershell": "python -I .agents/hooks/validate.py check",
         "cwd": ".",
         "timeoutSec": 600
       }

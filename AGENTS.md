@@ -1,7 +1,7 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Codex, Claude Code, GitHub Copilot, Junie) working in this
-repository. This is the single source: `CLAUDE.md` imports it, and
+Guidance for AI coding agents (Codex, GitHub Copilot, Junie) working in this
+repository. This is the single source. The file
 `.github/copilot-instructions.md` points here.
 
 Personal portfolio for vmihalachi.com: a single static page with no framework, built with
@@ -26,7 +26,7 @@ npm run preview  # vp preview
 
 - There is no test suite, so never run `vp test` (it exits 1 with "No test files
   found"). `npm run check` is the validation step, and CI runs it before building.
-- A Stop hook (`.claude/hooks/validate.py`, `validate.json`) runs `npm run check` when you
+- A Stop hook (`.agents/hooks/validate.py`, `validate.json`) runs `npm run check` when you
   edited source or content files; fix what it reports before ending.
 - The pre-commit hook (`.vite-hooks/pre-commit` → `vp staged`) runs `vp check --fix` on
   staged files.
@@ -164,7 +164,7 @@ npm run preview  # vp preview
 
 ## Skills
 
-Project skills live in `.agents/skills/`; `.claude/skills/`, `.junie/skills/` and
+Project skills live in `.agents/skills/`; `.junie/skills/` and
 `.github/skills/` link to them. If your agent doesn't load skills, read the `SKILL.md`
 directly when the task matches:
 
@@ -177,7 +177,7 @@ directly when the task matches:
 The code is a handful of files, so reading `index.html`, `src/main.js` and `scripts/`
 directly, or `rg`/`git grep`, is the way to find things. `src/style.css` is about 1,800 lines
 (`wc -l`), well past the 600 a whole read allows: `grep -n '^/\* \|^\.[a-z-]* {' src/style.css`
-for its outline, then a range (the hook, `.claude/hooks/guard.py`, refuses a whole read).
+for its outline, then a range (the hook, `.agents/hooks/guard.py`, refuses a whole read).
 
 ## Vite+
 
