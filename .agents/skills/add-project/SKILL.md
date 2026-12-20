@@ -1,6 +1,6 @@
 ---
 name: add-project
-description: Add a new project to the Projects section of vmihalachi.com, or restructure an existing project card. Use when asked to add, feature, or showcase a project, app, library, or side project on the site. Covers the template markup, strings in every language, the project's colors and art, and the checks to run.
+description: Add or showcase an app, library or project on vmihalachi.com, or restructure a project card with localized copy and art.
 ---
 
 # Add a project
@@ -83,5 +83,5 @@ the source, as the others do. `--accent-text` and `--muted` must meet WCAG AA co
    it). If the site check flags the new art, see `AGENTS.md` before touching `site-check.json`.
 2. Preview `/`, `/it/`, and `/ro/`. Check the art playing and resetting, the page tint,
    mobile width, and reduced motion. Don't add a scroll reveal to the card.
-3. Update the "Architecture" notes in `AGENTS.md` if the card adds something new,
+3. Update the [architecture notes](../../../docs/site.md#architecture) if the card adds something new,
    such as a new kind of JS animation.

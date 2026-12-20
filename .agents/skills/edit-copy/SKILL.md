@@ -1,6 +1,6 @@
 ---
 name: edit-copy
-description: Change, add, or translate visible text on vmihalachi.com (headings, paragraphs, links, labels, meta description, art captions) in English, Italian, and Romanian. Use for any copy edit, wording change, new text, or translation fix, so all three languages stay in sync and within PRODUCT.md.
+description: Edit or translate any vmihalachi.com text, including metadata, labels and art, across English, Italian and Romanian within PRODUCT.md.
 ---
 
 # Edit copy
