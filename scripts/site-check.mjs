@@ -14,7 +14,8 @@
 //                 A rule whose selector is only element names (`sub,sup` in a reset) is skipped by the three font
 //                 rules while no page has such an element.
 //   uppercase     text-transform: uppercase.
-//   tracking      letter-spacing of 0.08em or more (or 1.5px or more).
+//   tracking      letter-spacing of 0.08em or more (or 1.5px or more), in any value the stylesheets give a custom
+//                 property it is set through (`letter-spacing: var(--tracking-widest)`).
 //   inter         Inter as the first font family.
 //   side-bar      a border of 3px or more on one side only (the coloured bar on one side of a card).
 //   blink         an endless blink, pulse or ping animation (the blinking status dot).
@@ -27,8 +28,9 @@
 //    "allow": [{"rule": "uppercase", "selector": "^\\.zine-title$", "why": "the zine's own masthead"}],
 //    "off": [{"rule": "uppercase", "why": "the zine is set in capitals: the owner's design, see AGENTS.md"}]}
 // `selector` is a regular expression tested against the rule's selector (for eyebrow and heading-em, against the
-// tag's text). Every entry needs a `why`, and an entry that matches nothing fails the check, so an exception never
-// outlives what it excused.
+// tag's text). Every `allow` and `drawings` entry needs one: without it the entry would match every selector. Every
+// entry needs a `why`, and an entry that matches nothing fails the check, so an exception never outlives what it
+// excused.
 //
 // Exit code: 0 clean, 1 findings, 2 usage or configuration error.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -343,11 +345,37 @@ function oneSidedBars(decls) {
   return hits;
 }
 
+/**
+ * What a value can be: itself, or for a lone var() every value the stylesheets give that property (which one applies
+ * depends on the cascade), else its fallback. Nothing for a property that has neither, or that names itself.
+ */
+function definitions(value, vars, seen = new Set()) {
+  const match = value.replace(/!important\s*$/i, "").trim().match(/^var\(\s*(--[\w-]+)\s*(?:,([\s\S]*))?\)$/i);
+  if (!match) return [value];
+  if (seen.has(match[1])) return [];
+  const given = vars.get(match[1]);
+  if (!given?.length) return match[2] === undefined ? [] : definitions(match[2].trim(), vars, seen);
+  return given.flatMap((one) => definitions(one, vars, new Set([...seen, match[1]])));
+}
+
+/** True for a letter-spacing of 0.08em, 1.5px or 0.09rem or more. */
+function wide(value) {
+  const match = value.match(/^([+-]?(?:\d*\.)?\d+)(em|px|rem)\b/i);
+  const unit = match?.[2].toLowerCase();
+  return Boolean(match) && ((unit === "em" && Number(match[1]) >= 0.08) || (unit === "px" && Number(match[1]) >= 1.5)
+    || (unit === "rem" && Number(match[1]) >= 0.09));
+}
+
+/** False for an `allow` or `drawings` entry whose pattern would be `new RegExp(undefined)`, which matches every selector. */
+const hasSelector = (entry) => typeof entry.selector === "string" && entry.selector !== "";
+
 /** Every finding in the given stylesheets and pages: {rule, file, where, what}. */
 export function inspect(sheets, pages, config = {}) {
   const floor = config.floor ?? 16;
   const drawingFloor = config.drawingFloor ?? 14;
-  const drawings = (config.drawings ?? []).map((d) => ({ ...d, pattern: new RegExp(d.selector), used: false }));
+  // A drawing without a selector puts nothing on the drawing floor; applyAllowances reports the entry.
+  const drawings = (config.drawings ?? []).filter(hasSelector)
+    .map((d) => ({ ...d, pattern: new RegExp(d.selector), used: false }));
   const findings = [];
   const add = (rule, file, where, what) => findings.push({ rule, file, where, what });
   const parsed = sheets.map(({ file, css }) => ({ file, css, rules: parseCss(css) }));
@@ -391,12 +419,7 @@ export function inspect(sheets, pages, config = {}) {
           }
         }
         if (property === "text-transform" && /^uppercase\b/i.test(value)) add("uppercase", file, where, `${property}: ${value}`);
-        if (property === "letter-spacing") {
-          const match = value.match(/^([+-]?(?:\d*\.)?\d+)(em|px|rem)\b/i);
-          const unit = match?.[2].toLowerCase();
-          if (match && ((unit === "em" && Number(match[1]) >= 0.08) || (unit === "px" && Number(match[1]) >= 1.5)
-            || (unit === "rem" && Number(match[1]) >= 0.09))) add("tracking", file, where, `${property}: ${value}`);
-        }
+        if (property === "letter-spacing" && definitions(value, vars).some(wide)) add("tracking", file, where, `${property}: ${value}`);
         if ((property === "font-family" || /^--[\w-]*font[\w-]*$/.test(property)) && /^inter(\s+(variable|tight|display))?$/i.test(firstFamily(value))) {
           add("inter", file, where, `${property}: ${value}`);
         }
@@ -429,13 +452,16 @@ export function applyAllowances(findings, config = {}) {
   const entries = [];
   for (const [list, key] of [[config.allow ?? [], "allow"], [config.drawings ?? [], "drawings"]]) {
     for (const entry of list) {
-      const label = `${key}: ${entry.rule ? `${entry.rule} ` : ""}${entry.selector}`;
+      const label = `${key}: ${entry.rule ? `${entry.rule} ` : ""}${hasSelector(entry) ? entry.selector : "(no selector)"}`;
       if (typeof entry.why !== "string" || entry.why.trim().length < 10) {
         problems.push({ rule: "config", file: "site-check.json", where: label, what: "needs a `why` that says whose decision the exception is" });
       }
+      if (!hasSelector(entry)) {
+        problems.push({ rule: "config", file: "site-check.json", where: label, what: "needs a `selector`: a regular expression on the rule's selector" });
+      }
       if (key === "allow") {
         if (!RULES.includes(entry.rule)) problems.push({ rule: "config", file: "site-check.json", where: label, what: `unknown rule; the rules are ${RULES.join(", ")}` });
-        entries.push({ ...entry, label, pattern: new RegExp(entry.selector), used: false });
+        if (hasSelector(entry)) entries.push({ ...entry, label, pattern: new RegExp(entry.selector), used: false });
       }
     }
   }

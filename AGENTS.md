@@ -6,7 +6,7 @@ first-person copy. Never invent credentials, projects or claims.
 
 ## Skills
 
-Read the matching `.agents/skills/<name>/SKILL.md` even without automatic discovery.
+Guides in `.agents/skills/` cover two tasks.
 
 - `edit-copy` for visible text, labels, metadata and translations.
 - `add-project` for project cards, localized copy, art and colors.
@@ -63,11 +63,7 @@ counters, animation sequences, responsive breakpoints, assets and fonts.
 - Keep HSTS `max-age` ≥ one year, `includeSubDomains` and `preload`. All subdomains
   need valid HTTPS from day one. See [preload status and removal](docs/site.md#hsts-preload).
 
-## Finding code
-
-Read known files directly. Use `rg` or `git grep` for symbols. Outline large files
-then read ranges (`grep -nE '^/\* |^\.[a-z-]+ \{' src/style.css`). The hook blocks
-whole reads over 600 lines.
+The hook requires ranges for files over 600 lines.
 
 ## Vite+
 
@@ -75,9 +71,3 @@ Run `vp install` after pulling. `vp <name>` runs built-ins, `vp run <name>` runs
 package scripts. `vp check` skips CSP, i18n and site checks. Import from `vite-plus`
 only for Vite/Vitest APIs. See `node_modules/vite-plus/docs` or the
 [Vite+ guide](https://viteplus.dev/guide/).
-
-## Sessions
-
-One task per session. Start fresh for unrelated work and hand off follow-ups.
-Use `jbcontext search` for unknown locations where available, then `context-explorer`
-for unresolved discovery. Use `/compact` at milestones in long sessions.

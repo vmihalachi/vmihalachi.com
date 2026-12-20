@@ -5,36 +5,17 @@ description: Edit or translate any vmihalachi.com text, including metadata, labe
 
 # Edit copy
 
-## 1. Read `PRODUCT.md` first
+## Voice and translations
 
-It sets the voice (first person, conversational, specific, and restrained) and the only
-facts that may be stated about Vlad. Don't add credentials, clients, metrics, projects,
-or details of his Microsoft work beyond the role and tenure. If a change needs a fact
-that isn't there, ask.
+`PRODUCT.md` defines Vlad's voice and permitted facts. Ask about missing facts.
+Keep Microsoft details to role and tenure. Never invent credentials, clients, projects or metrics.
 
-## 2. Find the strings
+Use the same keys in `src/i18n/{en,it,ro}.json` and corresponding placeholders in `index.html`
+or `404.html`. Remove obsolete keys everywhere. Preserve meaning, natural phrasing,
+inline markup and line breaks across languages. Only the translated final word of `work.title`
+gets the accent span. Use curly apostrophes in English and Italian and comma-below ș and ț in Romanian.
 
-Text lives in `src/i18n/en.json`, `it.json`, and `ro.json`, grouped by section (`hero`,
-`work`, `project` for mybackhurts, `sunnysays`, `pagliacci`, `tools` for the open-source card, `interests`, `contact`, and so
-on, plus `notFound` for the 404 page). `index.html` and `404.html` hold only
-`{{ section.key }}` placeholders. Look up the placeholder in the template to see where a
-string is used.
-
-## 3. Change all three languages together
-
-- Edit English, then write the Italian and Romanian versions so they read naturally in
-  each language. Don't translate word for word. The other languages may be phrased
-  differently, but they must say the same things.
-- Keep the same inline HTML in each language: `<br />` line breaks and the `<span>`
-  around "click." in `work.title` (its translation's last word). That is the page's one
-  accent word, so don't add `<em>` or a highlighted `<span>` to other titles.
-- Use each language's typography: curly apostrophes (’) in English and Italian, and
-  Romanian `ș` and `ț` with a comma below (not `ş`/`ţ` with a cedilla).
-- New text: add a placeholder to `index.html` and the same key to all three files. The
-  build fails on a missing key, an extra key, or an unused string.
-- Removed text: delete the key from all three files.
-
-## 4. Special strings
+## Special strings
 
 - `work.experience` contains `<span id="professional-experience">` and
   `<span id="microsoft-experience">`. `main.js` fills them in, counting from December 2019
@@ -52,7 +33,7 @@ string is used.
   headings, so don't add strings for them. Section IDs and anchors stay in English in
   every language.
 
-## 5. Check it
+## Checks
 
 Run `npm run check`. It builds the site and runs the site check on it (see `AGENTS.md`),
 and it validates the i18n keys and that every language renders the same
