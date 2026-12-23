@@ -15,12 +15,12 @@
     "language": "Lingua"
   },
   "hero": {
-    "title": "Faccio software<br />che ha un perché.",
+    "title": "Faccio software<br />che merita di esserci.",
     "intro": "Sono Vlad e sviluppo software su tutto lo stack. Sbroglio le cose finché non sono abbastanza semplici da spiegare.",
     "cta": "Il mio lavoro"
   },
   "work": {
-    "title": "Mi piace la parte confusa,<br />prima che tutto <span>torni.</span>",
+    "title": "Mi piace la parte confusa,<br />prima che tutto <span>funzioni.</span>",
     "experience": "Sono Senior Software Engineer in Microsoft: <span id=\"professional-experience\">10+</span> anni di software, gli ultimi <span id=\"microsoft-experience\">7+</span> proprio lì.",
     "openSource": "Nel tempo libero leggo codice open source e contribuisco quando ho qualcosa di utile da aggiungere."
   },
@@ -38,7 +38,7 @@
   },
   "sunnysays": {
     "title": "Poi ho fatto qualcosa<br />solo per gioco.",
-    "description": "è un girasole nella barra dei menu o nell’area di notifica che dice qualcosa di piccolo più o meno una volta all’ora. Digli shh e china la testa.",
+    "description": "è un girasole nella barra dei menu o nell’area di notifica che dice una frase breve più o meno una volta all’ora. Digli shh e si affloscia.",
     "fact1": "Zitto in chiamata",
     "fact2": "Niente rete",
     "fact3": "macOS · Windows",
@@ -51,7 +51,7 @@
   },
   "pagliacci": {
     "title": "Ora sto costruendo<br />un clown triste.",
-    "description": "è un clown nella barra dei menu o nell’area di notifica che racconta una barzelletta breve più o meno una volta all’ora, a volte con una pausa prima della battuta. Fa ridere, e un po’ di tristezza.",
+    "description": "è un clown nella barra dei menu o nell’area di notifica che racconta una barzelletta breve più o meno una volta all’ora, a volte con una pausa prima della battuta. Fa ridere ed è un po’ triste.",
     "fact1": "La sua voce, in italiano e inglese",
     "fact2": "Zitto in chiamata",
     "fact3": "In sviluppo · macOS · Windows",
@@ -62,7 +62,7 @@
   },
   "tools": {
     "title": "E, sotto, i pezzi<br />open source.",
-    "laching": "è l’impianto sotto tutte e tre le app: promemoria, ore di silenzio e chiamate rilevate senza fotocamera.",
+    "laching": "è l’infrastruttura comune alle tre app: promemoria, ore di silenzio e rilevamento delle chiamate senza fotocamera.",
     "untranslated": "fa fallire la build quando una pagina Blazor mostra un testo che nessuno ha tradotto.",
     "fact1": "Swift · .NET · Kotlin",
     "fact2": "MIT"
